@@ -1,0 +1,55 @@
+#momentoPrintRoot { display: none; }
+
+@media print {
+  body { background: #ffffff !important; color: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .app-shell, .reminders-popover, .toast, .app-overlay, dialog { display: none !important; }
+  #momentoPrintRoot { display: block !important; }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+  }
+  .print-sheet:last-child { page-break-after: auto; break-after: auto; }
+
+  .print-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #d1d5db; padding-bottom: 3mm;
+  }
+  .print-header h1 { margin: 0; font-size: 18pt; color: #111827; }
+  .print-header p { margin: 1mm 0 0; font-size: 9.5pt; color: #4b5563; }
+  .print-header strong { font-size: 11pt; color: #4b5563; }
+
+  .print-footer {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid #e5e7eb; padding-top: 2mm;
+    font-size: 8pt; color: #6b7280;
+  }
+
+  .month-grid {
+    border-top: 1px solid #cbd5e1; border-left: 1px solid #cbd5e1;
+    break-inside: avoid;
+  }
+  .weekday { background: #f3f4f6 !important; color: #1f2937 !important; border-color: #cbd5e1 !important; font-size: 8.5pt; }
+  .day-cell {
+    min-height: 22mm !important; padding: 1.5mm !important;
+    background: #fff !important; border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  .day-add { display: none !important; }
+  .day-number { font-size: 9pt; }
+  .day-event { font-size: 7.5pt; padding: 0.8mm 1.5mm; border-left-width: 2px; }
+  .cal-marker { font-size: 7pt; }
+
+  .print-year-sheet .year-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 3mm !important;
+  }
+  .print-year-sheet .mini-month { padding: 2mm; border-color: #cbd5e1; break-inside: avoid; }
+  .print-year-sheet .mini-month-header h3 { font-size: 9.5pt; }
+  .print-year-sheet .mini-day { height: 5.5mm; font-size: 7pt; }
+  .print-year-sheet .mini-wd { font-size: 6.5pt; }
+}

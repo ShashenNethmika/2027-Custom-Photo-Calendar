@@ -1,0 +1,36 @@
+{
+  "year": 2027,
+  "country": "Sri Lanka",
+  "source": "Gazette Extraordinary No. 2493/05 (issued 16 June 2026), Ministry of Public Administration, Provincial Councils and Local Government",
+  "lastVerified": "2026-12-27",
+  "revisionNote": "Dates marked with provisional=true depend on lunar sighting and may be revised by official government notice. Always confirm critical plans against the latest Gazette announcement.",
+  "poya": [
+    { "date": "2027-01-22", "name": "Duruthu Full Moon Poya Day", "shortName": "Duruthu Poya", "nameSi": "දුරුතු පුර පසළොස්වක පෝය", "shortNameSi": "දුරුතු පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-02-20", "name": "Navam Full Moon Poya Day", "shortName": "Navam Poya", "nameSi": "නවම් පුර පසළොස්වක පෝය", "shortNameSi": "නවම් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-03-22", "name": "Madin Full Moon Poya Day", "shortName": "Madin Poya", "nameSi": "මැදින් පුර පසළොස්වක පෝය", "shortNameSi": "මැදින් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-04-20", "name": "Bak Full Moon Poya Day", "shortName": "Bak Poya", "nameSi": "බක් පුර පසළොස්වක පෝය", "shortNameSi": "බක් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-05-19", "name": "Vesak Full Moon Poya Day", "shortName": "Vesak Poya", "nameSi": "වෙසක් පුර පසළොස්වක පෝය", "shortNameSi": "වෙසක් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-06-18", "name": "Poson Full Moon Poya Day", "shortName": "Poson Poya", "nameSi": "පොසොන් පුර පසළොස්වක පෝය", "shortNameSi": "පොසොන් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-07-18", "name": "Esala Full Moon Poya Day", "shortName": "Esala Poya", "nameSi": "ඇසළ පුර පසළොස්වක පෝය", "shortNameSi": "ඇසළ පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-08-16", "name": "Nikini Full Moon Poya Day", "shortName": "Nikini Poya", "nameSi": "නිකිණි පුර පසළොස්වක පෝය", "shortNameSi": "නිකිණි පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-09-15", "name": "Binara Full Moon Poya Day", "shortName": "Binara Poya", "nameSi": "බිනර පුර පසළොස්වක පෝය", "shortNameSi": "බිනර පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-10-15", "name": "Vap Full Moon Poya Day", "shortName": "Vap Poya", "nameSi": "වප් පුර පසළොස්වක පෝය", "shortNameSi": "වප් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-11-13", "name": "Il Full Moon Poya Day", "shortName": "Il Poya", "nameSi": "ඉල් පුර පසළොස්වක පෝය", "shortNameSi": "ඉල් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-12-13", "name": "Unduvap Full Moon Poya Day", "shortName": "Unduvap Poya", "nameSi": "උඳුවප් පුර පසළොස්වක පෝය", "shortNameSi": "උඳුවප් පෝය", "public": true, "bank": true, "mercantile": false, "provisional": false }
+  ],
+  "holidays": [
+    { "date": "2027-01-15", "name": "Tamil Thai Pongal Day", "shortName": "Thai Pongal", "nameSi": "දෙමළ තෛපොංගල් දිනය", "shortNameSi": "තෛපොංගල්", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-02-04", "name": "Independence Day", "shortName": "Independence Day", "nameSi": "ජාතික නිදහස් දිනය", "shortNameSi": "නිදහස් දිනය", "kind": "national", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-03-06", "name": "Mahasivarathri Day", "shortName": "Mahasivarathri", "nameSi": "මහශිවරාත්‍රී දිනය", "shortNameSi": "මහශිවරාත්‍රී", "kind": "cultural", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-03-10", "name": "Id-Ul-Fitr (Ramazan Festival Day)", "shortName": "Id-Ul-Fitr", "nameSi": "ඊදුල් ෆිතර් (රාමසාන් උත්සවය)", "shortNameSi": "රාමසාන්", "kind": "cultural", "public": true, "bank": true, "mercantile": false, "provisional": true, "note": "Subject to sighting of the moon" },
+    { "date": "2027-03-26", "name": "Good Friday", "shortName": "Good Friday", "nameSi": "මහ සිකුරාදා දිනය", "shortNameSi": "මහ සිකුරාදා", "kind": "cultural", "public": true, "bank": true, "mercantile": false, "provisional": false },
+    { "date": "2027-04-13", "name": "Day prior to Sinhala & Tamil New Year Day", "shortName": "Avurudu Eve", "nameSi": "සිංහල හා දෙමළ අලුත් අවුරුදු පෙර දිනය", "shortNameSi": "අවුරුදු පෙර දිනය", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-04-14", "name": "Sinhala & Tamil New Year Day", "shortName": "New Year Day", "nameSi": "සිංහල හා දෙමළ අලුත් අවුරුදු දිනය", "shortNameSi": "අලුත් අවුරුද්ද", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-05-01", "name": "May Day (Labour Day)", "shortName": "May Day", "nameSi": "ලෝක කම්කරු දිනය (මැයි දිනය)", "shortNameSi": "මැයි දිනය", "kind": "national", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-05-17", "name": "Id-Ul-Adha (Hadji Festival Day)", "shortName": "Id-Ul-Adha", "nameSi": "ඊදුල් අල්හා (හජ්ජි උත්සවය)", "shortNameSi": "හජ්ජි උත්සවය", "kind": "cultural", "public": true, "bank": true, "mercantile": false, "provisional": true, "note": "Subject to sighting of the moon" },
+    { "date": "2027-05-20", "name": "Day following Vesak Full Moon Poya Day", "shortName": "Day after Vesak", "nameSi": "වෙසක් පුර පසළොස්වක පෝයට පසු දිනය", "shortNameSi": "වෙසක් පසු දිනය", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-08-15", "name": "Milad-Un-Nabi (Prophet's Birthday)", "shortName": "Milad-Un-Nabi", "nameSi": "නබි නායකතුමාගේ උපන් දිනය", "shortNameSi": "නබි නායක දිනය", "kind": "cultural", "public": true, "bank": true, "mercantile": false, "provisional": true, "note": "Subject to sighting of the moon" },
+    { "date": "2027-10-28", "name": "Deepavali Festival Day", "shortName": "Deepavali", "nameSi": "දීපාවලී උත්සව දිනය", "shortNameSi": "දීපාවලී", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false },
+    { "date": "2027-12-25", "name": "Christmas Day", "shortName": "Christmas", "nameSi": "නත්තල් උත්සව දිනය", "shortNameSi": "නත්තල් දිනය", "kind": "cultural", "public": true, "bank": true, "mercantile": true, "provisional": false }
+  ]
+}

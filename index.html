@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Momento">
+  <meta name="description" content="Momento — Professional 2027 personal calendar, task manager, habit tracker and life planner. Offline-first, bilingual (English & Sinhala), installable PWA.">
+  <title>Momento — 2027 Calendar &amp; Life Planner</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/calendar.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/print.css">
+  <script defer src="./assets/js/icons.js"></script>
+  <script defer src="./assets/js/translations.js"></script>
+  <script defer src="./assets/js/storage.js"></script>
+  <script defer src="./assets/js/calendar.js"></script>
+  <script defer src="./assets/js/events.js"></script>
+  <script defer src="./assets/js/tasks.js"></script>
+  <script defer src="./assets/js/habits.js"></script>
+  <script defer src="./assets/js/reminders.js"></script>
+  <script defer src="./assets/js/settings.js"></script>
+  <script defer src="./assets/js/statistics.js"></script>
+  <script defer src="./assets/js/backup.js"></script>
+  <script defer src="./assets/js/export.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body class="theme-light tpl-minimal font-system fs-md">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary sidebar">
+      <a class="brand" href="#calendar" aria-label="Momento home">
+        <span class="brand-mark">M</span>
+        <span class="brand-copy"><strong>momento</strong><small data-i18n="appTagline">YOUR YEAR, YOUR WAY</small></span>
+      </a>
+
+      <div class="nav-section-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item active" data-page="calendar"><span class="nav-icon" data-ico="calendar" data-ico-size="18"></span><span data-i18n="navCalendar">Calendar</span></button>
+        <button type="button" class="nav-item" data-page="events"><span class="nav-icon" data-ico="events" data-ico-size="18"></span><span data-i18n="navEvents">Events &amp; notes</span></button>
+      </nav>
+
+      <div class="nav-section-label" data-i18n="planning">PLANNING</div>
+      <nav class="main-nav" aria-label="Planning tools">
+        <button type="button" class="nav-item" data-page="tasks"><span class="nav-icon" data-ico="tasks" data-ico-size="18"></span><span data-i18n="navTasks">Tasks</span></button>
+        <button type="button" class="nav-item" data-page="habits"><span class="nav-icon" data-ico="habits" data-ico-size="18"></span><span data-i18n="navHabits">Habits</span></button>
+        <button type="button" class="nav-item" data-page="statistics"><span class="nav-icon" data-ico="stats" data-ico-size="18"></span><span data-i18n="navStats">Statistics</span></button>
+      </nav>
+
+      <div class="nav-section-label" data-i18n="customize">CUSTOMIZE</div>
+      <nav class="main-nav" aria-label="Customization and backup">
+        <button type="button" class="nav-item" data-page="design"><span class="nav-icon" data-ico="design" data-ico-size="18"></span><span data-i18n="navDesign">Design studio</span></button>
+        <button type="button" class="nav-item" data-page="backup"><span class="nav-icon" data-ico="backup" data-ico-size="18"></span><span data-i18n="navBackup">Backup &amp; export</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="offline-card">
+          <span class="online-dot" id="onlineDot"></span>
+          <div><strong id="connectionLabel" data-i18n="readyToPlan">Ready to plan</strong><small id="connectionHint" data-i18n="dataLocal">Your data stays on this device</small></div>
+        </div>
+        <button type="button" class="sidebar-install" id="installAppButton" hidden><span data-ico="install" data-ico-size="16"></span><span data-i18n="installApp">Install Momento</span></button>
+        <div class="sidebar-footer"><span>Momento Planner</span><span>2027</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <div class="update-banner" id="swUpdateBanner" hidden role="status">
+        <span data-i18n="updateAvailable">A new version of Momento is available.</span>
+        <button type="button" class="button button-dark small" id="swUpdateNowBtn" data-i18n="updateNow">Update now</button>
+      </div>
+
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">M</span><strong>momento</strong></div>
+        <div class="breadcrumb"><span data-i18n="workspace">WORKSPACE</span><span>/</span><strong id="pageCrumb" data-i18n="navCalendar">Calendar</strong></div>
+        <div class="topbar-actions">
+          <span class="save-indicator" aria-live="polite"><span class="save-dot" id="saveDot" data-state="saved"></span><span id="saveStatus" data-i18n="savedLocally">Saved locally</span></span>
+          <button type="button" class="icon-button" id="searchTrigger" data-i18n-aria="searchGlobal" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)"><span data-ico="search" data-ico-size="17"></span></button>
+          <button type="button" class="icon-button" id="reminderTrigger" data-i18n-aria="reminders" aria-label="Reminders" title="Reminders"><span data-ico="bell" data-ico-size="17"></span><span class="badge-count" id="reminderBadge" hidden>0</span></button>
+          <button type="button" class="lang-pill" id="langToggle" aria-label="Switch language English / Sinhala" title="English / සිංහල"><span data-ico="globe" data-ico-size="14"></span><span>EN/සි</span></button>
+          <button type="button" class="icon-button" id="themeToggle" data-i18n-aria="toggleTheme" aria-label="Toggle theme" title="Toggle theme"><span data-ico="moon" data-ico-size="17"></span></button>
+          <button type="button" class="button button-dark top-add" id="topAddEvent" aria-label="Add event"><span data-ico="plus" data-ico-size="16"></span><span class="btn-label" data-i18n="addEvent">Add event</span></button>
+          <button type="button" class="icon-button mobile-menu" id="mobileMenu" data-i18n-aria="openMenu" aria-label="Open navigation"><span data-ico="menu" data-ico-size="19"></span></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- 1. CALENDAR PAGE -->
+        <section class="page active" id="page-calendar" aria-label="Calendar">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="calendarEyebrow">YOUR PERSONAL PLANNER</p>
+              <h1><span data-i18n="calendarHeadingMain">Your year,</span> <em data-i18n="calendarHeadingAccent">in moments.</em></h1>
+              <p class="heading-description" data-i18n="calendarDesc">A calm, private space for your 2027 schedule, goals and memories.</p>
+            </div>
+            <div class="year-stamp"><strong>2027</strong><span data-i18n="oneYearLabel">ONE YEAR · 12 MONTHS</span></div>
+          </div>
+
+          <section class="hero-card" aria-label="Calendar cover">
+            <div class="hero-photo" id="heroPhoto"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <span class="hero-kicker" data-i18n="yearAhead">THE YEAR AHEAD</span>
+              <h2 id="heroTitle">Make room for what matters.</h2>
+              <p id="heroSubtitle">365 new chances to make it count.</p>
+            </div>
+            <div class="hero-year" aria-hidden="true">2027</div>
+            <button type="button" class="hero-edit" id="editCoverButton"><span data-ico="design" data-ico-size="14"></span><span data-i18n="personaliseCover">Personalise cover</span></button>
+          </section>
+
+          <div class="stats-row">
+            <article class="stat-card"><span class="stat-icon stat-accent" data-ico="calendar" data-ico-size="19"></span><div><strong id="statEvents">0</strong><small data-i18n="statPlanned">Planned moments</small></div></article>
+            <article class="stat-card"><span class="stat-icon stat-info" data-ico="tasks" data-ico-size="19"></span><div><strong id="statTasks">0</strong><small data-i18n="statTasksDue">Open tasks</small></div></article>
+            <article class="stat-card"><span class="stat-icon stat-amber" data-ico="star" data-ico-size="19"></span><div><strong id="statMonth">January</strong><small data-i18n="statMonth">Current view</small></div></article>
+            <article class="stat-card"><span class="stat-icon stat-green" data-ico="clock" data-ico-size="19"></span><div><strong id="statNext">No events</strong><small data-i18n="statNext">Next on calendar</small></div></article>
+          </div>
+
+          <div class="calendar-layout">
+            <section class="calendar-panel">
+              <div class="calendar-toolbar">
+                <div>
+                  <p class="section-kicker" data-i18n="yourSchedule">YOUR SCHEDULE</p>
+                  <h2 id="calendarHeading">January 2027</h2>
+                </div>
+                <div class="calendar-actions">
+                  <div class="view-switch" role="tablist" aria-label="Calendar view">
+                    <button type="button" data-view="day" data-i18n="viewDay">Day</button>
+                    <button type="button" data-view="week" data-i18n="viewWeek">Week</button>
+                    <button type="button" class="selected" data-view="month" data-i18n="viewMonth">Month</button>
+                    <button type="button" data-view="year" data-i18n="viewYear">Year</button>
+                    <button type="button" data-view="agenda" data-i18n="viewAgenda">Agenda</button>
+                  </div>
+                  <button type="button" class="button button-outline small" id="todayButton" data-i18n="today">Today</button>
+                  <input type="date" class="date-jump" id="quickDatePicker" min="2027-01-01" max="2027-12-31" aria-label="Jump to date">
+                  <button type="button" class="icon-button small" id="previousNav" aria-label="Previous"><span data-ico="chevLeft" data-ico-size="16"></span></button>
+                  <button type="button" class="icon-button small" id="nextNav" aria-label="Next"><span data-ico="chevRight" data-ico-size="16"></span></button>
+                </div>
+              </div>
+              <div id="calendarView" class="calendar-view"></div>
+              <div class="calendar-legend">
+                <span><i class="legend-dot personal"></i><span data-i18n="legendEvent">Your events</span></span>
+                <span><i class="legend-dot poya"></i><span data-i18n="legendPoya">Poya day</span></span>
+                <span><i class="legend-dot holiday"></i><span data-i18n="legendHoliday">Public holiday</span></span>
+                <span><i class="legend-dot task"></i><span data-i18n="legendTask">Task due</span></span>
+                <span>* <span data-i18n="legendProvisional">Provisional (moon sighting)</span></span>
+              </div>
+            </section>
+
+            <aside class="upcoming-panel">
+              <div class="panel-heading">
+                <div><p class="section-kicker" data-i18n="dontForget">DON'T FORGET</p><h2 data-i18n="comingUp">Coming up</h2></div>
+                <button type="button" class="text-button" data-go="events"><span data-i18n="viewAll">View all</span><span data-ico="arrowUpRight" data-ico-size="13"></span></button>
+              </div>
+              <div id="upcomingList" class="upcoming-list"></div>
+              <button type="button" class="add-another" id="sideAddEvent"><span data-ico="plus" data-ico-size="15"></span><span data-i18n="addMoment">Add a moment</span></button>
+              <div class="quote-card">
+                <p>“The secret of getting ahead is getting started.”</p>
+                <small>MARK TWAIN</small>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 2. EVENTS PAGE -->
+        <section class="page" id="page-events" aria-label="Events and notes">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="eventsEyebrow">YOUR IMPORTANT DATES</p>
+              <h1><span data-i18n="eventsHeadingMain">All your</span> <em data-i18n="eventsHeadingAccent">moments.</em></h1>
+              <p class="heading-description" data-i18n="eventsDesc">Birthdays, exams, deadlines, trips and recurring schedules in one place.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="button button-outline" id="manageCategoriesBtn"><span data-ico="tag" data-ico-size="15"></span><span data-i18n="manageCategories">Categories</span></button>
+              <button type="button" class="button button-dark" id="eventsAddButton"><span data-ico="plus" data-ico-size="16"></span><span data-i18n="addEvent">Add event</span></button>
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <label class="search-box"><span data-ico="search" data-ico-size="16"></span><input id="eventSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search events, notes, locations…"></label>
+            <select id="eventFilter" class="text-input" aria-label="Filter by category"></select>
+            <select id="eventDateFilter" class="text-input" aria-label="Filter by date">
+              <option value="all" data-i18n="allTime">All dates</option>
+              <option value="upcoming" data-i18n="upcomingOnly">Upcoming</option>
+              <option value="month" data-i18n="thisMonth">This month</option>
+              <option value="completed" data-i18n="completedFilter">Completed</option>
+            </select>
+          </div>
+          <div class="event-summary-line"><strong id="eventCountLabel">0 moments shown</strong><span data-i18n="dataLocal">Your data stays on this device</span></div>
+          <div id="allEventsList" class="all-events-list"></div>
+        </section>
+
+        <!-- 3. TASKS PAGE -->
+        <section class="page" id="page-tasks" aria-label="Tasks">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="tasksEyebrow">FOCUS &amp; DEADLINES</p>
+              <h1><span data-i18n="tasksHeadingMain">Personal</span> <em data-i18n="tasksHeadingAccent">tasks.</em></h1>
+              <p class="heading-description" data-i18n="tasksDesc">Track priorities, due dates and progress connected to your calendar.</p>
+            </div>
+            <button type="button" class="button button-dark" id="addTaskBtn"><span data-ico="plus" data-ico-size="16"></span><span data-i18n="addTask">Add task</span></button>
+          </div>
+          <div class="toolbar-row">
+            <label class="search-box"><span data-ico="search" data-ico-size="16"></span><input id="taskSearch" type="search" placeholder="Search tasks…"></label>
+            <select id="taskFilter" class="text-input" aria-label="Filter tasks">
+              <option value="pending" data-i18n="filterPending">Pending</option>
+              <option value="completed" data-i18n="filterCompleted">Completed</option>
+              <option value="all" data-i18n="filterAll">All</option>
+            </select>
+            <select id="taskSort" class="text-input" aria-label="Sort tasks">
+              <option value="due" data-i18n="sortDue">Sort by due date</option>
+              <option value="priority" data-i18n="sortPriority">Sort by priority</option>
+              <option value="title" data-i18n="sortTitle">Sort by title</option>
+            </select>
+          </div>
+          <div class="event-summary-line"><strong id="tasksSummary">0 pending · 0 completed</strong><span>Linked to 2027 dates</span></div>
+          <div id="tasksList" class="tasks-list"></div>
+        </section>
+
+        <!-- 4. HABITS PAGE -->
+        <section class="page" id="page-habits" aria-label="Habit tracker">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="habitsEyebrow">DAILY CONSISTENCY</p>
+              <h1><span data-i18n="habitsHeadingMain">Habit</span> <em data-i18n="habitsHeadingAccent">tracker.</em></h1>
+              <p class="heading-description" data-i18n="habitsDesc">Build gentle daily routines with streaks and monthly progress.</p>
+            </div>
+            <button type="button" class="button button-dark" id="addHabitBtn"><span data-ico="plus" data-ico-size="16"></span><span data-i18n="addHabit">Add habit</span></button>
+          </div>
+          <div class="info-card" id="habitsDisabledCard" hidden>
+            <span data-ico="habits" data-ico-size="32"></span>
+            <h2 data-i18n="habitsDisabledTitle">Habit tracker is turned off</h2>
+            <p data-i18n="habitsDisabledDesc">Habit tracking is optional. Enable it anytime here or in Design studio.</p>
+            <button type="button" class="button button-dark" id="enableHabitsNowBtn" data-i18n="enableHabits">Enable habit tracker</button>
+          </div>
+          <div id="habitsWorkspace">
+            <div class="habits-month-bar">
+              <button type="button" class="icon-button small" id="habitsPrevMonth" aria-label="Previous month"><span data-ico="chevLeft" data-ico-size="16"></span></button>
+              <strong id="habitsMonthLabel">January 2027</strong>
+              <button type="button" class="icon-button small" id="habitsNextMonth" aria-label="Next month"><span data-ico="chevRight" data-ico-size="16"></span></button>
+            </div>
+            <div id="habitsList" class="habits-list"></div>
+          </div>
+        </section>
+
+        <!-- 5. STATISTICS PAGE -->
+        <section class="page" id="page-statistics" aria-label="Statistics">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="statsEyebrow">YOUR YEAR IN NUMBERS</p>
+              <h1><span data-i18n="statsHeadingMain">Real</span> <em data-i18n="statsHeadingAccent">statistics.</em></h1>
+              <p class="heading-description" data-i18n="statsDesc">Calculated live from your saved events, tasks and habits.</p>
+            </div>
+          </div>
+          <div id="statsKpiGrid" class="kpi-grid"></div>
+          <div class="stats-charts-grid">
+            <section class="chart-card"><h2 data-i18n="monthlyDistribution">Monthly distribution (2027)</h2><div id="statsMonthlyChart"></div></section>
+            <section class="chart-card"><h2 data-i18n="eventsByCategory">Events by category</h2><div id="statsCategoryChart"></div></section>
+          </div>
+          <div class="stats-charts-grid">
+            <section class="chart-card"><h2 data-i18n="upcomingDeadlines">Upcoming deadlines &amp; tasks</h2><div id="statsDeadlines"></div></section>
+            <section class="chart-card"><h2>Active months summary</h2><div id="statsMonthlySummary"></div></section>
+          </div>
+        </section>
+
+        <!-- 6. DESIGN STUDIO PAGE -->
+        <section class="page" id="page-design" aria-label="Design studio">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="designEyebrow">MAKE IT YOURS</p>
+              <h1><span data-i18n="designHeadingMain">Design</span> <em data-i18n="designHeadingAccent">studio.</em></h1>
+              <p class="heading-description" data-i18n="designDesc">Personalise covers, templates, colours, typography and markers.</p>
+            </div>
+            <span class="draft-pill"><i></i><span data-i18n="autoSaved">Changes save automatically</span></span>
+          </div>
+          <div class="design-layout">
+            <div class="design-controls">
+              <section class="settings-card">
+                <div class="settings-title"><span class="settings-number">01</span><div><h2 data-i18n="coverDetails">Cover details</h2><p data-i18n="coverDetailsSub">Title, subtitle and photograph framing.</p></div></div>
+                <label class="form-label" for="calendarTitle" data-i18n="calendarTitle">Calendar title</label>
+                <input class="text-input" id="calendarTitle" maxlength="80" value="Make room for what matters.">
+                <label class="form-label" for="calendarSubtitle" data-i18n="calendarSubtitle">Subtitle</label>
+                <input class="text-input" id="calendarSubtitle" maxlength="120" value="365 new chances to make it count.">
+                <label class="form-label" for="coverUpload" data-i18n="coverPhoto">Cover photograph</label>
+                <div class="upload-control">
+                  <input type="file" id="coverUpload" accept="image/png,image/jpeg,image/webp,image/gif">
+                  <span data-ico="upload" data-ico-size="22"></span>
+                  <strong data-i18n="choosePhoto">Choose a photo</strong>
+                  <small data-i18n="photoHint">JPG, PNG or WebP · up to 15 MB</small>
+                </div>
+                <div class="field-row">
+                  <label class="form-label" for="photoFit" data-i18n="imageFit">Image fit</label>
+                  <select class="text-input" id="photoFit"><option value="cover" data-i18n="fitCover">Fill cover (crop)</option><option value="contain" data-i18n="fitContain">Fit inside</option></select>
+                </div>
+                <label class="form-label" for="photoZoom"><span data-i18n="photoZoom">Photo zoom</span> <output id="zoomValue">100%</output></label>
+                <input class="range-input" type="range" id="photoZoom" min="60" max="220" value="100">
+                <div class="photo-pos-grid">
+                  <div>
+                    <label class="form-label" for="photoPosX"><span data-i18n="photoPosX">Horizontal</span> <output id="posXValue">50%</output></label>
+                    <input class="range-input" type="range" id="photoPosX" min="0" max="100" value="50">
+                  </div>
+                  <div>
+                    <label class="form-label" for="photoPosY"><span data-i18n="photoPosY">Vertical</span> <output id="posYValue">50%</output></label>
+                    <input class="range-input" type="range" id="photoPosY" min="0" max="100" value="50">
+                  </div>
+                </div>
+                <div class="photo-actions-row">
+                  <button type="button" class="text-button" id="resetPhotoPos" data-i18n="resetPhotoPos">Reset position</button>
+                  <button type="button" class="text-button" id="removePhoto" data-i18n="removePhoto">Remove cover photo</button>
+                </div>
+              </section>
+
+              <section class="settings-card">
+                <div class="settings-title"><span class="settings-number">02</span><div><h2 data-i18n="templates">Design templates</h2><p data-i18n="templatesSub">Switch looks anytime without losing events.</p></div></div>
+                <div id="templateOptions" class="template-grid"></div>
+              </section>
+
+              <section class="settings-card">
+                <div class="settings-title"><span class="settings-number">03</span><div><h2 data-i18n="colourMood">Colour &amp; mood</h2><p data-i18n="colourMoodSub">Theme, palette, accent and typography.</p></div></div>
+                <label class="form-label" data-i18n="accentColour">Accent colour</label>
+                <div id="colourOptions" class="colour-options"></div>
+                <div class="dialog-two-col">
+                  <div><label class="form-label" for="customAccent" data-i18n="customColour">Custom accent</label><input class="colour-input" type="color" id="customAccent" value="#c87554"></div>
+                  <div><label class="form-label" for="weekendColorInput" data-i18n="weekendColour">Weekend tint</label><input class="colour-input" type="color" id="weekendColorInput" value="#b85d4c"></div>
+                </div>
+                <label class="form-label" data-i18n="calendarTheme">Calendar theme</label>
+                <div class="theme-options">
+                  <button type="button" class="theme-choice active" data-theme-choice="light"><span class="theme-preview light-preview"></span><span data-i18n="themeLight">Light</span></button>
+                  <button type="button" class="theme-choice" data-theme-choice="cream"><span class="theme-preview cream-preview"></span><span data-i18n="themeCream">Warm</span></button>
+                  <button type="button" class="theme-choice" data-theme-choice="dark"><span class="theme-preview dark-preview"></span><span data-i18n="themeDark">Dark</span></button>
+                </div>
+                <div class="dialog-two-col">
+                  <div>
+                    <label class="form-label" for="fontFamilySelect" data-i18n="fontFamily">Typography</label>
+                    <select class="text-input" id="fontFamilySelect">
+                      <option value="system">Modern Sans (System)</option>
+                      <option value="serif">Classic Serif</option>
+                      <option value="humanist">Humanist Sans</option>
+                      <option value="rounded">Soft Rounded</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="fontSizeSelect" data-i18n="fontSize">Text size</label>
+                    <select class="text-input" id="fontSizeSelect">
+                      <option value="sm">Compact</option>
+                      <option value="md" selected>Comfortable</option>
+                      <option value="lg">Large</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-card">
+                <div class="settings-title"><span class="settings-number">04</span><div><h2 data-i18n="calendarPrefs">Calendar preferences</h2><p data-i18n="calendarPrefsSub">Language, week start, Sri Lankan markers and modules.</p></div></div>
+                <div class="dialog-two-col">
+                  <div>
+                    <label class="form-label" for="languageSelect" data-i18n="language">Language</label>
+                    <select class="text-input" id="languageSelect"><option value="en">English</option><option value="si">සිංහල (Sinhala)</option></select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="weekStart" data-i18n="weekStart">Week starts on</label>
+                    <select class="text-input" id="weekStart"><option value="0" data-i18n="sunday">Sunday</option><option value="1" data-i18n="monday">Monday</option></select>
+                  </div>
+                </div>
+                <label class="toggle-setting"><span><strong data-i18n="showPoya">Full Moon Poya days</strong><small data-i18n="showPoyaSub">Sri Lankan 2027 Poya markers</small></span><input id="showPoya" type="checkbox" checked></label>
+                <label class="toggle-setting"><span><strong data-i18n="showHolidays">Public &amp; cultural holidays</strong><small data-i18n="showHolidaysSub">Gazette No. 2493/05 (provisional dates flagged)</small></span><input id="showHolidays" type="checkbox" checked></label>
+                <label class="toggle-setting"><span><strong data-i18n="showProvisionalBadge">Flag provisional dates</strong><small data-i18n="showProvisionalBadgeSub">Highlight dates subject to moon sighting</small></span><input id="showProvisionalBadge" type="checkbox" checked></label>
+                <label class="toggle-setting"><span><strong data-i18n="enableHabitsToggle">Show habit tracker</strong><small data-i18n="enableHabitsToggleSub">Optional daily routine tracking</small></span><input id="enableHabitsToggle" type="checkbox" checked></label>
+                <label class="toggle-setting"><span><strong data-i18n="compactCells">Compact calendar density</strong><small data-i18n="compactCellsSub">Fit more items in month view</small></span><input id="compactCellsToggle" type="checkbox"></label>
+              </section>
+            </div>
+
+            <aside class="design-preview-wrap">
+              <div class="preview-sticky-label"><span data-i18n="livePreview">LIVE PREVIEW</span><span class="preview-pulse"></span></div>
+              <div class="design-preview">
+                <div class="preview-cover">
+                  <div id="previewPhoto" class="preview-photo"></div>
+                  <div class="preview-cover-copy"><span data-i18n="yearAhead">THE YEAR AHEAD</span><h2 id="previewTitle">Make room for what matters.</h2><p id="previewSubtitle">365 new chances to make it count.</p></div>
+                  <b>2027</b>
+                </div>
+                <div class="preview-mini-grid" id="previewMiniGrid"></div>
+              </div>
+              <p class="preview-caption" data-i18n="previewCaption">Updates immediately and matches PNG/JPEG/PDF exports.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 7. BACKUP & EXPORT STUDIO PAGE -->
+        <section class="page" id="page-backup" aria-label="Backup and export">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="backupEyebrow">YOUR DATA, YOUR CHOICE</p>
+              <h1><span data-i18n="backupHeadingMain">Backup &amp;</span> <em data-i18n="backupHeadingAccent">export.</em></h1>
+              <p class="heading-description" data-i18n="backupDesc">High-resolution offline exports, print layouts and safe backups.</p>
+            </div>
+          </div>
+
+          <div class="backup-reminder" id="backupReminderBanner" hidden>
+            <span data-ico="alert" data-ico-size="18"></span>
+            <span data-i18n="backupReminder">Tip: Export a JSON backup to keep a safe copy of your 2027 plans.</span>
+          </div>
+
+          <div class="backup-grid">
+            <article class="backup-card backup-highlight">
+              <div class="backup-icon" data-ico="image" data-ico-size="20"></div>
+              <span class="section-kicker" data-i18n="exportImageKicker">OFFLINE CANVAS RENDERER</span>
+              <h2 data-i18n="exportImageTitle">Export PNG / JPEG</h2>
+              <p data-i18n="exportImageDesc">Works completely offline with crisp typography, cover photo, themes and Sinhala text.</p>
+              <div class="studio-fields">
+                <div>
+                  <label class="form-label" for="exportViewSelect" data-i18n="exportViewLabel">View to export</label>
+                  <select class="text-input compact" id="exportViewSelect">
+                    <option value="month">Current month</option>
+                    <option value="year">Full year (2027)</option>
+                    <option value="week">Current week</option>
+                    <option value="day">Selected day</option>
+                    <option value="agenda">Agenda</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="exportFormatSelect" data-i18n="exportFormatLabel">Format</label>
+                  <select class="text-input compact" id="exportFormatSelect">
+                    <option value="png">PNG (Lossless)</option>
+                    <option value="jpeg">JPEG (Compact)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="exportScaleSelect" data-i18n="exportScaleLabel">Resolution</label>
+                  <select class="text-input compact" id="exportScaleSelect">
+                    <option value="1">1× Standard (1280px)</option>
+                    <option value="2" selected>2× High-Res (2560px)</option>
+                    <option value="3">3× Print-Res (3840px)</option>
+                  </select>
+                </div>
+                <div id="exportQualityWrap" hidden>
+                  <label class="form-label" for="exportQualityRange"><span data-i18n="exportQualityLabel">JPEG quality</span> <output id="exportQualityVal">92%</output></label>
+                  <input class="range-input" type="range" id="exportQualityRange" min="60" max="100" value="92">
+                </div>
+              </div>
+              <button type="button" class="button button-dark" id="downloadImageButton"><span data-ico="download" data-ico-size="16"></span><span data-i18n="downloadImage">Export image</span></button>
+            </article>
+
+            <article class="backup-card">
+              <div class="backup-icon" data-ico="printer" data-ico-size="20"></div>
+              <span class="section-kicker" data-i18n="printKicker">PAPER LAYOUT STUDIO</span>
+              <h2 data-i18n="printTitle">Print &amp; Save PDF</h2>
+              <p data-i18n="printDesc">Choose paper size, orientation and scope, then select Save as PDF in your browser.</p>
+              <div class="studio-fields">
+                <div>
+                  <label class="form-label" for="printPaperSelect" data-i18n="paperSize">Paper size</label>
+                  <select class="text-input compact" id="printPaperSelect">
+                    <option value="A4 landscape">A4 Landscape</option>
+                    <option value="A4 portrait">A4 Portrait</option>
+                    <option value="A3 landscape">A3 Landscape</option>
+                    <option value="A3 portrait">A3 Portrait</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="printScopeSelect" data-i18n="printScope">What to print</label>
+                  <select class="text-input compact" id="printScopeSelect">
+                    <option value="month" data-i18n="scopeCurrentMonth">Current month</option>
+                    <option value="year" data-i18n="scopeFullYear">Full year (2027)</option>
+                    <option value="range" data-i18n="scopeRange">Selected date range</option>
+                  </select>
+                </div>
+              </div>
+              <div class="studio-fields" id="printRangeWrap" hidden>
+                <div><label class="form-label" for="printFromMonth">From month</label><select class="text-input compact" id="printFromMonth"></select></div>
+                <div><label class="form-label" for="printToMonth">To month</label><select class="text-input compact" id="printToMonth"></select></div>
+              </div>
+              <button type="button" class="button button-outline" id="printButton"><span data-ico="printer" data-ico-size="16"></span><span data-i18n="printNow">Print / Save PDF</span></button>
+            </article>
+
+            <article class="backup-card">
+              <div class="backup-icon" data-ico="download" data-ico-size="20"></div>
+              <span class="section-kicker" data-i18n="exportBackupKicker">COMPLETE PORTABLE COPY</span>
+              <h2 data-i18n="exportBackupTitle">Export JSON backup</h2>
+              <p data-i18n="exportBackupDesc">Includes events, tasks, habits, categories, preferences, reminders and cover photo.</p>
+              <button type="button" class="button button-outline" id="exportJsonButton"><span data-ico="download" data-ico-size="16"></span><span data-i18n="exportJson">Export backup</span></button>
+            </article>
+
+            <article class="backup-card">
+              <div class="backup-icon" data-ico="upload" data-ico-size="20"></div>
+              <span class="section-kicker" data-i18n="importBackupKicker">PREVIEW BEFORE RESTORING</span>
+              <h2 data-i18n="importBackupTitle">Import JSON backup</h2>
+              <p data-i18n="importBackupDesc">Supports Momento v2/v3 backups and legacy custom-photo-calendar v1 files.</p>
+              <button type="button" class="button button-outline" id="importJsonButton"><span data-ico="upload" data-ico-size="16"></span><span data-i18n="importJson">Choose backup file</span></button>
+              <input type="file" id="importJsonFile" accept=".json,application/json" hidden>
+            </article>
+          </div>
+
+          <section class="privacy-card">
+            <span data-ico="shield" data-ico-size="22"></span>
+            <div>
+              <h2 data-i18n="privacyTitle">Local-first privacy</h2>
+              <p data-i18n="privacyDesc">Events, tasks, habits, settings and cover photos stay in this browser on your device (IndexedDB + minimal preferences). Backups are local files — not cloud sync.</p>
+              <div class="meta-stamps">
+                <span><strong data-i18n="lastSavedLabel">Last saved</strong>: <span id="lastSavedTimestamp">—</span></span>
+                <span><strong>Last JSON backup</strong>: <span id="lastBackupTimestamp">Never</span></span>
+                <span><strong>Holiday source</strong>: <span id="holidaySourceNote">Gazette Extraordinary No. 2493/05</span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="snapshots-card">
+            <h2 data-i18n="recoveryTitle">Recovery snapshots</h2>
+            <p data-i18n="recoveryDesc">Automatic local checkpoints let you restore a recent state if something goes wrong.</p>
+            <div id="snapshotsList" class="snapshots-list"></div>
+          </section>
+
+          <section class="cloud-card">
+            <span data-ico="cloud" data-ico-size="22"></span>
+            <div>
+              <h2 data-i18n="cloudTitle">Optional cloud sync (future)</h2>
+              <p data-i18n="cloudDesc">Momento is fully usable offline without an account. Cloud login/sync requires a real backend and is intentionally not faked here.</p>
+            </div>
+          </section>
+
+          <section class="danger-zone">
+            <div><h2 data-i18n="resetTitle">Reset local calendar</h2><p data-i18n="resetDesc">Removes all saved events, tasks, habits, settings and cover photo from this device.</p></div>
+            <button type="button" class="button button-danger" id="resetAppButton" data-i18n="resetBtn">Reset calendar</button>
+          </section>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span data-i18n="footerLeft">Made for the moments that matter.</span>
+        <span data-i18n="footerRight">Momento Calendar · 2027</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- REMINDERS POPOVER -->
+  <aside class="reminders-popover" id="remindersPopover" hidden aria-label="Reminders">
+    <div class="pop-head">
+      <h3 data-i18n="reminders">Reminders</h3>
+      <button type="button" class="icon-button small" id="closeRemindersPopover" aria-label="Close reminders"><span data-ico="close" data-ico-size="15"></span></button>
+    </div>
+    <div class="perm-box">
+      <span id="notificationStatusText">Browser notifications trigger while Momento is open.</span>
+      <button type="button" class="button button-outline small" id="enableNotificationsBtn" data-i18n="notificationsEnable">Enable browser notifications</button>
+    </div>
+    <div id="remindersPanelBody"></div>
+  </aside>
+
+  <!-- EVENT DIALOG -->
+  <dialog class="app-dialog" id="eventDialog">
+    <form id="eventForm" novalidate>
+      <div class="dialog-top">
+        <div><p class="eyebrow">2027 CALENDAR</p><h2 id="dialogHeading">A new moment</h2></div>
+        <button type="button" class="icon-button small" id="closeEventDialog" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button>
+      </div>
+      <input type="hidden" id="eventId">
+      <label class="form-label" for="eventTitle" data-i18n="whatIsIt">Title</label>
+      <input class="text-input" id="eventTitle" maxlength="120" placeholder="e.g. Final year exam / Birthday" required>
+
+      <div class="dialog-two-col">
+        <div><label class="form-label" for="eventDate" data-i18n="startDate">Start date</label><input class="text-input" id="eventDate" type="date" min="2027-01-01" max="2027-12-31" required></div>
+        <div><label class="form-label" for="eventEndDate" data-i18n="endDate">End date</label><input class="text-input" id="eventEndDate" type="date" min="2027-01-01" max="2027-12-31"></div>
+      </div>
+
+      <label class="check-line"><input type="checkbox" id="eventAllDay" checked><span data-i18n="allDay">All-day event</span></label>
+      <div class="dialog-two-col" id="eventTimeFields" hidden>
+        <div><label class="form-label" for="eventStartTime" data-i18n="startTime">Start time</label><input class="text-input" id="eventStartTime" type="time"></div>
+        <div><label class="form-label" for="eventEndTime" data-i18n="endTime">End time</label><input class="text-input" id="eventEndTime" type="time"></div>
+      </div>
+
+      <div class="dialog-two-col">
+        <div><label class="form-label" for="eventCategory" data-i18n="category">Category</label><select class="text-input" id="eventCategory"></select></div>
+        <div>
+          <label class="form-label" for="eventColor" data-i18n="colour">Event colour</label>
+          <div class="color-picker-row">
+            <input class="colour-input" type="color" id="eventColor" value="#c87554" data-active="0">
+            <button type="button" class="text-button" id="eventColorClear" hidden>Use category</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-two-col">
+        <div><label class="form-label" for="eventLocation" data-i18n="location">Location</label><input class="text-input" id="eventLocation" maxlength="140" placeholder="Optional"></div>
+        <div><label class="form-label" for="eventUrl" data-i18n="url">Link (optional)</label><input class="text-input" id="eventUrl" type="url" placeholder="https://…"></div>
+      </div>
+
+      <div class="dialog-two-col">
+        <div>
+          <label class="form-label" for="eventReminder" data-i18n="reminder">Reminder</label>
+          <select class="text-input" id="eventReminder">
+            <option value="none" data-i18n="remNone">No reminder</option>
+            <option value="0" data-i18n="remAt">At event time</option>
+            <option value="5" data-i18n="rem5">5 minutes before</option>
+            <option value="15" data-i18n="rem15">15 minutes before</option>
+            <option value="30" data-i18n="rem30">30 minutes before</option>
+            <option value="60" data-i18n="rem60">1 hour before</option>
+            <option value="1440" data-i18n="rem1440">1 day before</option>
+            <option value="custom" data-i18n="remCustom">Custom minutes before</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="eventRepeat" data-i18n="recurrence">Repeat</label>
+          <select class="text-input" id="eventRepeat">
+            <option value="none" data-i18n="repeatNone">Does not repeat</option>
+            <option value="daily" data-i18n="repeatDaily">Every day</option>
+            <option value="weekly" data-i18n="repeatWeekly">Every week</option>
+            <option value="monthly" data-i18n="repeatMonthly">Every month</option>
+            <option value="yearly" data-i18n="repeatYearly">Every year</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="eventReminderCustomWrap" hidden>
+        <label class="form-label" for="eventReminderCustom">Custom minutes before event</label>
+        <input class="text-input" id="eventReminderCustom" type="number" min="0" max="10080" placeholder="e.g. 120">
+      </div>
+
+      <div class="dialog-three-col" id="repeatOptionsWrap" hidden>
+        <div><label class="form-label" for="eventRepeatInterval" data-i18n="repeatInterval">Interval</label><input class="text-input" id="eventRepeatInterval" type="number" min="1" max="30" value="1"></div>
+        <div><label class="form-label" for="eventRepeatUntil" data-i18n="repeatUntil">End date</label><input class="text-input" id="eventRepeatUntil" type="date" min="2027-01-01" max="2027-12-31"></div>
+        <div><label class="form-label" for="eventRepeatCount" data-i18n="repeatCount">Count limit</label><input class="text-input" id="eventRepeatCount" type="number" min="1" max="366" placeholder="Max"></div>
+      </div>
+
+      <label class="form-label" for="eventDetails"><span data-i18n="details">Description / notes</span> <span class="optional-label">Optional</span></label>
+      <textarea class="text-input note-input" id="eventDetails" maxlength="1000" rows="3" placeholder="Add notes or context…"></textarea>
+      <label class="check-line"><input type="checkbox" id="eventCompleted"><span data-i18n="markCompleted">Mark as completed</span></label>
+      <div class="form-error" id="eventFormError" hidden role="alert"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-danger" id="deleteEventButton" hidden data-i18n="delete">Delete</button>
+        <button type="button" class="button button-outline" id="duplicateEventButton" hidden data-i18n="duplicate">Duplicate</button>
+        <span class="spacer"></span>
+        <button type="button" class="button button-outline" id="cancelEventButton" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="button button-dark" id="saveEventButton" data-i18n="save">Save moment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- TASK DIALOG -->
+  <dialog class="app-dialog" id="taskDialog">
+    <form id="taskForm" novalidate>
+      <div class="dialog-top"><h2 id="taskDialogHeading">Add task</h2><button type="button" class="icon-button small" id="closeTaskDialog" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button></div>
+      <input type="hidden" id="taskId">
+      <label class="form-label" for="taskTitleInput" data-i18n="taskTitle">Task title</label>
+      <input class="text-input" id="taskTitleInput" maxlength="120" required>
+      <div class="dialog-three-col">
+        <div><label class="form-label" for="taskDueInput" data-i18n="dueDate">Due date</label><input class="text-input" id="taskDueInput" type="date" min="2027-01-01" max="2027-12-31"></div>
+        <div><label class="form-label" for="taskPriorityInput" data-i18n="priority">Priority</label><select class="text-input" id="taskPriorityInput"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+        <div><label class="form-label" for="taskCategoryInput" data-i18n="category">Category</label><select class="text-input" id="taskCategoryInput"></select></div>
+      </div>
+      <label class="form-label" for="taskDescInput" data-i18n="taskDesc">Description</label>
+      <textarea class="text-input note-input" id="taskDescInput" maxlength="600" rows="3"></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="button button-danger" id="deleteTaskButton" hidden data-i18n="delete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="button button-outline" id="cancelTaskDialog" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="button button-dark">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- HABIT DIALOG -->
+  <dialog class="app-dialog" id="habitDialog">
+    <form id="habitForm" novalidate>
+      <div class="dialog-top"><h2 id="habitDialogHeading">Add habit</h2><button type="button" class="icon-button small" id="closeHabitDialog" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button></div>
+      <input type="hidden" id="habitId">
+      <label class="form-label" for="habitNameInput">Habit name</label>
+      <input class="text-input" id="habitNameInput" maxlength="80" placeholder="e.g. Read 30 minutes" required>
+      <label class="form-label" for="habitDescInput">Description</label>
+      <input class="text-input" id="habitDescInput" maxlength="240" placeholder="Optional motivation">
+      <div class="dialog-three-col">
+        <div><label class="form-label" for="habitFreqInput">Frequency</label><select class="text-input" id="habitFreqInput"><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="weekly">Weekly</option></select></div>
+        <div><label class="form-label" for="habitGoalInput">Days / week</label><input class="text-input" id="habitGoalInput" type="number" min="1" max="7" value="7"></div>
+        <div><label class="form-label" for="habitColorInput">Colour</label><input class="colour-input" id="habitColorInput" type="color" value="#557b66"></div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-danger" id="deleteHabitButton" hidden data-i18n="delete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="button button-outline" id="cancelHabitDialog" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="button button-dark">Save habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CATEGORIES DIALOG -->
+  <dialog class="app-dialog" id="categoriesDialog">
+    <div class="dialog-top"><h2 data-i18n="customCategories">Custom categories</h2><button type="button" class="icon-button small" id="closeCategoriesDialog" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button></div>
+    <div id="categoryManagerList" class="cat-mgr-list"></div>
+    <form id="addCategoryForm" class="add-cat-form">
+      <input class="colour-input small" id="newCategoryColor" type="color" value="#4d6599" aria-label="Category colour">
+      <input class="text-input compact" id="newCategoryName" maxlength="32" data-i18n-placeholder="newCategoryName" placeholder="Category name" required>
+      <button type="submit" class="button button-dark small" data-i18n="addCategory">Add category</button>
+    </form>
+  </dialog>
+
+  <!-- IMPORT PREVIEW DIALOG -->
+  <dialog class="app-dialog" id="importPreviewDialog">
+    <div class="dialog-top"><h2 data-i18n="importPreviewTitle">Import backup preview</h2><button type="button" class="icon-button small" id="closeImportPreview" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button></div>
+    <div id="importPreviewBody"></div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-outline" id="cancelImportBtn" data-i18n="cancel">Cancel</button>
+      <span class="spacer"></span>
+      <button type="button" class="button button-outline" id="importMergeBtn" data-i18n="importMerge">Merge with existing</button>
+      <button type="button" class="button button-dark" id="importReplaceBtn" data-i18n="importReplace">Replace all data</button>
+    </div>
+  </dialog>
+
+  <!-- GLOBAL SEARCH DIALOG -->
+  <dialog class="app-dialog" id="searchDialog" aria-label="Global search">
+    <div class="dialog-top"><h2 data-i18n="searchGlobal">Search</h2><button type="button" class="icon-button small" id="closeSearchDialog" aria-label="Close"><span data-ico="close" data-ico-size="16"></span></button></div>
+    <label class="search-box"><span data-ico="search" data-ico-size="16"></span><input id="globalSearchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search events, tasks, habits…"></label>
+    <div class="search-filters">
+      <select class="text-input compact" id="globalSearchCategory" aria-label="Filter category"></select>
+      <input class="text-input compact" id="globalSearchFrom" type="date" min="2027-01-01" max="2027-12-31" aria-label="From date">
+      <input class="text-input compact" id="globalSearchTo" type="date" min="2027-01-01" max="2027-12-31" aria-label="To date">
+      <button type="button" class="button button-outline small" id="clearGlobalSearch" data-i18n="clearSearch">Clear</button>
+    </div>
+    <div id="globalSearchResults" class="search-results"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="app-overlay" id="appOverlay"></div>
+</body>
+</html>
